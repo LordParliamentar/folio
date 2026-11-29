@@ -6,8 +6,8 @@
   "description": "Shared Google Docs, Sheets and Slides in a tabbed journal for the whole party.",
   "action": {
     "title": "Folio",
-    "icon": "icon.svg",
-    "popover": "index.html",
+    "icon": "/folio/icon.svg",
+    "popover": "/folio/index.html",
     "height": 640,
     "width": 480
   }
