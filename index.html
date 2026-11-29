@@ -74,6 +74,21 @@
     font-weight:700; font-size:12.5px; }
   #status { color:var(--ribbon); font-size:13px; min-height:16px; }
   .hint { color:var(--ink-soft); font-size:13px; margin:0 0 7px; }
+  .tab.dragging { opacity:.45; }
+  .tab.drop-target { outline:2px dashed var(--ribbon); outline-offset:-3px; }
+  .manager-tools { display:flex; flex-wrap:wrap; gap:4px; margin:0 0 6px; }
+  .manager-tools button { border:1px solid #b99b6b; background:#fffaf0; color:var(--ink); border-radius:4px;
+    padding:2px 8px; cursor:pointer; font:inherit; font-size:13.5px; }
+  .manager-tools button.on { background:var(--ribbon); color:#fff3e0; border-color:var(--ribbon-dark); }
+  .builtin-note { font-style:italic; color:var(--ink-soft); font-size:13.5px; padding:2px 2px 0; }
+  #notice { margin:6px 8px 0; padding:4px 8px; font-size:13px; color:var(--ink); background:#ecd9ae;
+    border:1px solid #c4a777; border-radius:4px; }
+  #notice a { color:var(--ribbon); font-weight:600; }
+  /* Big window: show Docs as a centred page on the leather instead of a wide white strip */
+  body.pagewidth #page { background:transparent; border:none; box-shadow:none; }
+  body.pagewidth main { flex:1; width:100%; max-width:880px; align-self:center; margin:8px auto 4px;
+    box-shadow:0 6px 18px rgba(0,0,0,.5); }
+  body.pagewidth #page::after { right:calc(50% - 440px + 22px); }
   [hidden] { display:none !important; }
 </style>
 </head>
@@ -82,6 +97,7 @@
     <div id="tabs"></div>
     <div class="tools">
       <button id="reload" class="icon-btn" title="Reload this page">🔄</button>
+      <a id="open-new" class="icon-btn" title="Open this page in a new browser tab" target="_blank" rel="noopener" hidden>↗</a>
       <a id="edit-link" class="icon-btn" title="Edit this doc in a new tab (GM only)" target="_blank" rel="noopener" hidden>✏️</a>
       <span id="gm-tools" hidden><button id="manage" class="icon-btn" title="Manage tabs (GM only)">⚙️</button></span>
       <button id="expand" class="icon-btn" title="Open bigger">⤢</button>
@@ -93,15 +109,23 @@
       <h3>Manage Tabs</h3>
       <p class="hint">Changes save for everyone in the room right away. Share each doc as
         "Anyone with the link → Viewer", or use its File → Share → Publish to web link.</p>
+      <div class="manager-tools">
+        <button id="sort" title="Sort all tabs alphabetically">Sort A–Z</button>
+        <button id="help" title="Show the Folio guide below">📖 Folio guide</button>
+        <button id="restore" title="Add the built-in Welcome and Example tabs back">+ Welcome &amp; Example tabs</button>
+      </div>
+      <p class="hint">Tip: you can also drag tabs along the top to reorder them.</p>
       <div id="tab-list"></div>
       <div class="new-row">
         <input id="new-name" placeholder="New tab name (e.g. Quest Log)" />
-        <input id="new-link" placeholder="Google Doc, Sheet or Slides link" />
+        <input id="new-link" placeholder="Google Doc, Sheet or Slides link (or another web page)" />
         <input id="new-view" placeholder="(optional) Publish-to-web link" />
         <div class="row-buttons"><button id="add">+ Add Tab</button></div>
       </div>
       <div id="status"></div>
     </section>
+    <div id="notice" hidden>Page blank? Some sites don't allow being shown inside other sites.
+      <a id="notice-link" target="_blank" rel="noopener">Open it in a new tab ↗</a></div>
     <main>
       <div id="empty" hidden></div>
       <iframe id="frame" title="Document" hidden></iframe>

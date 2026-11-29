@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Welcome to Folio</title>
+<link rel="stylesheet" href="pages.css" />
+</head>
+<body>
+<h1>Welcome to Folio</h1>
+<p class="subtitle">A shared journal for your party, by Lord Parliamentar</p>
+
+<p>Folio keeps your campaign documents (quest logs, house rules, maps of who-owes-whom) one click away inside Owlbear Rodeo.
+The GM chooses the documents; everyone in the room can read them in the same tabs, and the GM's edits show up for the whole party.</p>
+
+<ol class="contents">
+  <li><a href="#players">For players</a></li>
+  <li><a href="#add">Adding a tab (GM)</a></li>
+  <li><a href="#share">Making a doc visible</a></li>
+  <li><a href="#fit">Best fit: Publish to web</a></li>
+  <li><a href="#pretty">Making docs look good</a></li>
+  <li><a href="#manage">Managing tabs</a></li>
+  <li><a href="#what">What Folio can show</a></li>
+  <li><a href="#buttons">The buttons</a></li>
+</ol>
+
+<h2 id="players">For players</h2>
+<p>Click a tab to read it. You can't change anything here, so click freely.</p>
+<ul>
+  <li><span class="key">⤢</span> opens a bigger window for comfortable reading.</li>
+  <li><span class="key">🔄</span> reloads the page if the GM just made changes.</li>
+  <li><span class="key">↗</span> opens the page in a normal browser tab.</li>
+</ul>
+
+<h2 id="add">Adding a tab (GM)</h2>
+<ol>
+  <li>Click <span class="key">⚙️</span> to open <b>Manage Tabs</b>.</li>
+  <li>Type a short tab name, such as <i>Quest Log</i>.</li>
+  <li>Paste the link to your Google Doc, Sheet or Slides.</li>
+  <li>Optionally paste its <b>Publish to web</b> link in the third box (see below).</li>
+  <li>Click <b>+ Add Tab</b>. Every player in the room gets the new tab right away.</li>
+</ol>
+
+<h2 id="share">Making a doc visible</h2>
+<p>Players aren't signed in to your Google account, so each document must be shared:</p>
+<p class="note">In Google Docs, Sheets or Slides: <b>Share → General access → Anyone with the link → Viewer</b>.
+Without this, players see a Google sign-in box instead of your document.</p>
+
+<h2 id="fit">Best fit: Publish to web</h2>
+<p>A normal link shows your document as printed pages, which can look small in the Folio window.
+For a cleaner, easier-to-read view:</p>
+<ol>
+  <li>In your document, choose <b>File → Share → Publish to web</b>, then <b>Publish</b>.</li>
+  <li>Copy the link it gives you.</li>
+  <li>In <span class="key">⚙️</span> Manage Tabs, paste it into that tab's <i>Publish-to-web link</i> box.</li>
+</ol>
+<p>Google keeps the published version up to date as you edit (usually within a few minutes), so you only do this once per document.
+Keep the normal link in the second box. That's what the <span class="key">✏️</span> edit button uses.</p>
+
+<h2 id="pretty">Making docs look good</h2>
+<ul>
+  <li><b>Small margins:</b> <i>File → Page setup</i> → set all margins to about <b>0.3</b>. This removes the wide indent.</li>
+  <li><b>Page color:</b> in the same dialog, pick a page color. A parchment tone such as <code>#F5E9CC</code> suits the journal.</li>
+  <li><b>Fonts:</b> <i>Cinzel</i> for headings and <i>EB Garamond</i> for text match Folio's look (Font menu → More fonts).</li>
+  <li><b>Jump links:</b> use Heading styles for your section titles, then <i>Insert → Table of contents</i>. The links work inside Folio.</li>
+  <li><b>Tables:</b> a dark header row and alternating row shading make long lists easy to scan. See the <i>Example</i> tab.</li>
+</ul>
+
+<h2 id="manage">Managing tabs</h2>
+<ul>
+  <li><b>Reorder:</b> drag a tab along the top bar, or use <span class="key">◀</span> <span class="key">▶</span> in Manage Tabs.</li>
+  <li><b>Alphabetize:</b> <b>Sort A–Z</b> in Manage Tabs.</li>
+  <li><b>Rename or change a link:</b> edit the boxes in Manage Tabs. Changes save as soon as you click away.</li>
+  <li><b>Remove:</b> click <span class="key">🗑️</span> twice.</li>
+  <li><b>This guide:</b> <b>📖 Folio guide</b> in Manage Tabs shows it again at any time. <b>+ Welcome &amp; Example tabs</b> puts the built-in tabs back.</li>
+</ul>
+<p class="note">The <i>Welcome</i> and <i>Example</i> tabs are only there to get you started. Delete them whenever you like.</p>
+
+<h2 id="what">What Folio can show</h2>
+<table>
+  <tr><th>Link</th><th class="c">Status</th><th>Notes</th></tr>
+  <tr><td><b>Google Docs</b></td><td class="c"><span class="tag ok">Intended</span></td><td>Quest logs, house rules, handouts. Use Publish to web for the best fit.</td></tr>
+  <tr><td><b>Google Sheets</b></td><td class="c"><span class="tag ok">Intended</span></td><td>Loot ledgers, trackers, tables. Shown full-width, with the sheet's own tabs.</td></tr>
+  <tr><td><b>Google Slides</b></td><td class="c"><span class="tag ok">Intended</span></td><td>Handouts, maps, picture galleries.</td></tr>
+  <tr><td><b>Other web pages</b></td><td class="c"><span class="tag maybe">Untested</span></td><td>Many wikis, homebrew sites and YouTube <i>embed</i> links may work. Some sites refuse to be shown inside other sites.</td></tr>
+  <tr><td><b>Sites behind a login</b></td><td class="c"><span class="tag no">Won't work</span></td><td>Character-sheet services, social media and anything that needs you signed in. Use <span class="key">↗</span> to open them in a new tab.</td></tr>
+</table>
+<p>When a non-Google page is showing, Folio adds a small bar with a link to open it in a new tab, in case the site stays blank.</p>
+
+<h2 id="buttons">The buttons</h2>
+<table>
+  <tr><th class="c">Button</th><th>What it does</th><th class="c">Who sees it</th></tr>
+  <tr><td class="c"><span class="key">🔄</span></td><td>Reload the current page</td><td class="c">Everyone</td></tr>
+  <tr><td class="c"><span class="key">↗</span></td><td>Open the current page in a new browser tab</td><td class="c">Everyone</td></tr>
+  <tr><td class="c"><span class="key">✏️</span></td><td>Edit the current document in Google (new tab)</td><td class="c">GM</td></tr>
+  <tr><td class="c"><span class="key">⚙️</span></td><td>Manage tabs: add, rename, reorder, sort, remove</td><td class="c">GM</td></tr>
+  <tr><td class="c"><span class="key">⤢</span></td><td>Open a bigger reading window</td><td class="c">Everyone</td></tr>
+</table>
+
+<p class="footer">Folio by Lord Parliamentar · <a href="https://github.com/LordParliamentar/folio" target="_blank" rel="noopener">github.com/LordParliamentar/folio</a></p>
+</body>
+</html>
