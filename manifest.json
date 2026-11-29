@@ -4,6 +4,8 @@
   "manifest_version": 1,
   "author": "Lord Parliamentar",
   "description": "Shared Google Docs, Sheets and Slides in a tabbed journal for the whole party.",
+  "homepage_url": "https://github.com/LordParliamentar/folio",
+  "icon": "/folio/icon.svg",
   "action": {
     "title": "Folio",
     "icon": "/folio/icon.svg",
