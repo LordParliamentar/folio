@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Folio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=EB+Garamond:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --leather-1:#5a3420; --leather-2:#3e2314; --leather-3:#2a170d;
+    --stitch:#c9a36a; --parchment:#f3e6c8; --parchment-dark:#e2cfa3;
+    --ink:#3b2a1a; --ink-soft:#6b5236; --ribbon:#8e1f22; --ribbon-dark:#5e1214; --brass:#d8b26a;
+  }
+  * { box-sizing:border-box; }
+  html, body { margin:0; height:100%; }
+  body {
+    display:flex; flex-direction:column; padding:10px 10px 12px;
+    font: 15px/1.4 "EB Garamond", Georgia, "Times New Roman", serif; color:var(--ink);
+    background:
+      radial-gradient(ellipse at 30% 20%, rgba(255,255,255,.07), transparent 60%),
+      repeating-linear-gradient(35deg, rgba(0,0,0,.05) 0 2px, transparent 2px 5px),
+      linear-gradient(160deg, var(--leather-1), var(--leather-2) 55%, var(--leather-3));
+    position:relative;
+  }
+  /* stitched edge */
+  body::before { content:""; position:absolute; inset:4px; border:2px dashed var(--stitch);
+    border-radius:10px; opacity:.55; pointer-events:none; }
+  header { display:flex; align-items:flex-end; gap:4px; padding:0 4px; position:relative; z-index:2; }
+  #tabs { display:flex; gap:3px; overflow-x:auto; overflow-y:hidden; flex:1; align-items:flex-end;
+    scrollbar-width:thin; scrollbar-color:var(--stitch) transparent; padding-top:4px; }
+  .tab {
+    font-family:"Cinzel", Georgia, serif; font-weight:700; font-size:12.5px; letter-spacing:.03em;
+    white-space:nowrap; cursor:pointer; color:var(--ink-soft);
+    background:linear-gradient(var(--parchment-dark), #d3bd8c);
+    border:1px solid #9c7d4f; border-bottom:none; border-radius:9px 9px 0 0;
+    padding:6px 12px 5px; margin-top:5px; box-shadow:inset 0 1px 0 rgba(255,255,255,.4);
+    transition:margin-top .12s, padding .12s;
+  }
+  .tab:hover { color:var(--ink); margin-top:2px; padding-bottom:8px; }
+  .tab.active { background:var(--parchment); color:var(--ink); margin-top:0; padding:8px 14px 7px;
+    box-shadow:0 -2px 6px rgba(0,0,0,.25); position:relative; z-index:3; }
+  .tools { display:flex; gap:2px; padding-bottom:4px; }
+  .icon-btn { border:1px solid rgba(216,178,106,.55); background:rgba(0,0,0,.25); color:var(--brass);
+    cursor:pointer; font-size:14px; line-height:1; padding:5px 6px; border-radius:6px; text-decoration:none;
+    display:inline-flex; align-items:center; }
+  .icon-btn:hover { background:rgba(216,178,106,.18); }
+  #page { flex:1; position:relative; display:flex; flex-direction:column; background:var(--parchment);
+    border:1px solid #9c7d4f; border-radius:3px 3px 6px 6px; z-index:1;
+    box-shadow: 0 6px 14px rgba(0,0,0,.45), inset 0 0 40px rgba(120,80,30,.25); overflow:hidden; }
+  /* ribbon bookmark */
+  #page::after { content:""; position:absolute; top:-2px; right:22px; width:16px; height:58px; z-index:5;
+    background:linear-gradient(90deg, var(--ribbon-dark), var(--ribbon) 40%, var(--ribbon-dark));
+    clip-path:polygon(0 0,100% 0,100% 100%,50% 82%,0 100%); box-shadow:0 2px 3px rgba(0,0,0,.4);
+    pointer-events:none; }
+  main { flex:1; position:relative; margin:8px; border-radius:2px; overflow:hidden; background:#fff;
+    box-shadow:0 0 0 1px rgba(110,80,40,.35); }
+  iframe { position:absolute; inset:0; width:100%; height:100%; border:0; background:#fff; }
+  #empty { position:absolute; inset:0; padding:40px 24px; text-align:center; color:var(--ink-soft);
+    background:var(--parchment); font-style:italic; font-size:16px; }
+  #manager { padding:10px 46px 10px 12px; border-bottom:1px solid #b99b6b; max-height:55%; overflow:auto;
+    background:linear-gradient(var(--parchment), #ecdcb6); }
+  #manager h3 { margin:0 0 4px; font:700 14px "Cinzel", Georgia, serif; color:var(--ink); letter-spacing:.04em; }
+  .row, .new-row { display:grid; gap:4px; padding:7px; border:1px solid #c4a777; border-radius:6px;
+    margin-bottom:7px; background:rgba(255,255,255,.35); }
+  input { width:100%; padding:5px 7px; border-radius:4px; border:1px solid #b99b6b; background:#fffaf0;
+    color:var(--ink); font:inherit; font-size:14px; }
+  input:focus { outline:2px solid var(--ribbon); outline-offset:0; }
+  .row-buttons { display:flex; gap:4px; justify-content:flex-end; }
+  .row-buttons button { border:1px solid #b99b6b; background:#fffaf0; color:var(--ink); border-radius:4px;
+    padding:2px 8px; cursor:pointer; font:inherit; }
+  #add { background:var(--ribbon); color:#fff3e0; border-color:var(--ribbon-dark); font-family:"Cinzel", Georgia, serif;
+    font-weight:700; font-size:12.5px; }
+  #status { color:var(--ribbon); font-size:13px; min-height:16px; }
+  .hint { color:var(--ink-soft); font-size:13px; margin:0 0 7px; }
+  [hidden] { display:none !important; }
+</style>
+</head>
+<body>
+  <header>
+    <div id="tabs"></div>
+    <div class="tools">
+      <button id="reload" class="icon-btn" title="Reload this page">🔄</button>
+      <a id="edit-link" class="icon-btn" title="Edit this doc in a new tab (GM only)" target="_blank" rel="noopener" hidden>✏️</a>
+      <span id="gm-tools" hidden><button id="manage" class="icon-btn" title="Manage tabs (GM only)">⚙️</button></span>
+      <button id="expand" class="icon-btn" title="Open bigger">⤢</button>
+      <button id="close-modal" class="icon-btn" title="Close" hidden>✖</button>
+    </div>
+  </header>
+  <div id="page">
+    <section id="manager" hidden>
+      <h3>Manage Tabs</h3>
+      <p class="hint">Changes save for everyone in the room right away. Share each doc as
+        "Anyone with the link → Viewer", or use its File → Share → Publish to web link.</p>
+      <div id="tab-list"></div>
+      <div class="new-row">
+        <input id="new-name" placeholder="New tab name (e.g. Quest Log)" />
+        <input id="new-link" placeholder="Google Doc, Sheet or Slides link" />
+        <input id="new-view" placeholder="(optional) Publish-to-web link" />
+        <div class="row-buttons"><button id="add">+ Add Tab</button></div>
+      </div>
+      <div id="status"></div>
+    </section>
+    <main>
+      <div id="empty" hidden></div>
+      <iframe id="frame" title="Document" hidden></iframe>
+    </main>
+  </div>
+  <script type="module" src="./main.js"></script>
+</body>
+</html>
