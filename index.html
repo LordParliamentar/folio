@@ -31,19 +31,19 @@
   #tabs { display:flex; gap:3px; overflow-x:auto; overflow-y:hidden; flex:1; align-items:flex-end;
     scrollbar-width:thin; scrollbar-color:var(--stitch) transparent; padding-top:4px; }
   .tab {
-    font-family:"Cinzel", Georgia, serif; font-weight:700; font-size:12.5px; letter-spacing:.03em;
-    white-space:nowrap; cursor:pointer; color:var(--ink-soft);
+    font-family:"Cinzel", Georgia, serif; font-weight:700; font-size:11.5px; letter-spacing:.02em;
+    white-space:nowrap; cursor:pointer; color:var(--ink-soft); flex-shrink:0;
     background:linear-gradient(var(--parchment-dark), #d3bd8c);
     border:1px solid #9c7d4f; border-bottom:none; border-radius:9px 9px 0 0;
-    padding:6px 12px 5px; margin-top:5px; box-shadow:inset 0 1px 0 rgba(255,255,255,.4);
+    padding:5px 8px 4px; margin-top:5px; box-shadow:inset 0 1px 0 rgba(255,255,255,.4);
     transition:margin-top .12s, padding .12s;
   }
   .tab:hover { color:var(--ink); margin-top:2px; padding-bottom:8px; }
-  .tab.active { background:var(--parchment); color:var(--ink); margin-top:0; padding:8px 14px 7px;
+  .tab.active { background:var(--parchment); color:var(--ink); margin-top:0; padding:7px 10px 6px;
     box-shadow:0 -2px 6px rgba(0,0,0,.25); position:relative; z-index:3; }
   .tools { display:flex; gap:2px; padding-bottom:4px; }
   .icon-btn { border:1px solid rgba(216,178,106,.55); background:rgba(0,0,0,.25); color:var(--brass);
-    cursor:pointer; font-size:14px; line-height:1; padding:5px 6px; border-radius:6px; text-decoration:none;
+    cursor:pointer; font-size:13px; line-height:1; padding:4px 5px; border-radius:6px; text-decoration:none;
     display:inline-flex; align-items:center; }
   .icon-btn:hover { background:rgba(216,178,106,.18); }
   #page { flex:1; position:relative; display:flex; flex-direction:column; background:var(--parchment);
