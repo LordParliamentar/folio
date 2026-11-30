@@ -94,6 +94,10 @@
   .hint { color:var(--ink-soft); font-size:13px; margin:0 0 7px; }
   .tab.dragging { opacity:.45; }
   .tab.drop-target { outline:2px dashed var(--ribbon); outline-offset:-3px; }
+  #share-box { margin-top:10px; border-top:1px dashed #b99b6b; padding-top:8px; }
+  #share-box summary { cursor:pointer; font-weight:600; color:var(--ink); margin-bottom:6px; }
+  #share-text { width:100%; box-sizing:border-box; font:11px/1.3 ui-monospace,Menlo,Consolas,monospace; border:1px solid #b99b6b;
+    border-radius:4px; background:#fffaf0; color:var(--ink); padding:5px; margin:0 0 5px; resize:vertical; }
   .manager-tools { display:flex; flex-wrap:wrap; gap:4px; margin:0 0 6px; }
   .manager-tools button { border:1px solid #b99b6b; background:#fffaf0; color:var(--ink); border-radius:4px;
     padding:2px 8px; cursor:pointer; font:inherit; font-size:13.5px; }
@@ -150,6 +154,22 @@
         <div class="row-buttons"><button id="add">+ Add Tab</button></div>
       </div>
       <div id="status"></div>
+      <details id="share-box">
+        <summary>📦 Export / import tabs</summary>
+        <p class="hint">Copy this room's tabs to another room, another account, or a friend.</p>
+        <div class="manager-tools">
+          <button id="export-file" title="Download a file with all of this room's tabs">⬇ Save tabs file</button>
+          <button id="export-copy" title="Copy all of this room's tabs as text">📋 Copy as text</button>
+          <button id="import-file" title="Load a tabs file saved from Folio">⬆ Load tabs file</button>
+          <input type="file" id="import-input" accept=".json,application/json,text/plain" hidden />
+        </div>
+        <textarea id="share-text" rows="3" spellcheck="false" placeholder="…or paste tabs text copied from Folio here"></textarea>
+        <div class="manager-tools">
+          <button id="import-add" title="Add the tabs above to the ones you already have">+ Add these tabs</button>
+          <button id="import-replace" title="Remove all current tabs and use the ones above instead">Replace all tabs</button>
+        </div>
+        <div id="share-status" class="hint"></div>
+      </details>
     </section>
     <div id="notice" hidden title="Some sites don't allow being shown inside other sites">Page blank?
       <a id="notice-link" target="_blank" rel="noopener">Open it in a new tab ↗</a></div>

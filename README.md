@@ -33,6 +33,7 @@ Quest logs, house rules, homebrew tables, session notes: keep writing them in Go
 - **Clean reading view:** Docs show centered at page width, with your fonts, colors and tables intact.
 - **Players arrange their own tabs:** drag to reorder, or tap the red ribbon to bring a tab to the front. A player's order is saved only in their own browser and can be reset to the GM's order.
 - **GM controls:** add, rename, reorder, sort A–Z and delete tabs. Only the GM can change the room's tabs.
+- **Export and import:** copy your whole set of tabs to another room, another account or a friend, as a file or as text.
 
 | Your homebrew | Reference sites |
 |---|---|
