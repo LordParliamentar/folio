@@ -93,8 +93,8 @@
     padding:2px 8px; cursor:pointer; font:inherit; font-size:13.5px; }
   .manager-tools button.on { background:var(--ribbon); color:#fff3e0; border-color:var(--ribbon-dark); }
   .builtin-note { font-style:italic; color:var(--ink-soft); font-size:13.5px; padding:2px 2px 0; }
-  #notice { margin:6px 8px 0; padding:4px 8px; font-size:13px; color:var(--ink); background:#ecd9ae;
-    border:1px solid #c4a777; border-radius:4px; }
+  #notice { margin:5px 46px 0 8px; padding:1px 8px; font-size:12.5px; line-height:1.5; color:var(--ink-soft);
+    background:#ecd9ae; border:1px solid #c4a777; border-radius:4px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
   #notice a { color:var(--ribbon); font-weight:600; }
   /* Big window: show Docs as a centred page on the leather instead of a wide white strip */
   body.pagewidth #page { background:transparent; border:none; box-shadow:none; }
@@ -143,7 +143,7 @@
       </div>
       <div id="status"></div>
     </section>
-    <div id="notice" hidden>Page blank? Some sites don't allow being shown inside other sites.
+    <div id="notice" hidden title="Some sites don't allow being shown inside other sites">Page blank?
       <a id="notice-link" target="_blank" rel="noopener">Open it in a new tab ↗</a></div>
     <main>
       <div id="empty" hidden></div>
