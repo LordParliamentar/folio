@@ -49,11 +49,22 @@
   #page { flex:1; position:relative; display:flex; flex-direction:column; background:var(--parchment);
     border:1px solid #9c7d4f; border-radius:3px 3px 6px 6px; z-index:1;
     box-shadow: 0 6px 14px rgba(0,0,0,.45), inset 0 0 40px rgba(120,80,30,.25); overflow:hidden; }
-  /* ribbon bookmark */
-  #page::after { content:""; position:absolute; top:-2px; right:22px; width:16px; height:58px; z-index:5;
+  /* ribbon bookmark: click it to move the current tab to the front */
+  #ribbon { position:absolute; top:-2px; right:22px; width:16px; height:58px; z-index:6; padding:0; border:none;
     background:linear-gradient(90deg, var(--ribbon-dark), var(--ribbon) 40%, var(--ribbon-dark));
-    clip-path:polygon(0 0,100% 0,100% 100%,50% 82%,0 100%); box-shadow:0 2px 3px rgba(0,0,0,.4);
-    pointer-events:none; }
+    clip-path:polygon(0 0,100% 0,100% 100%,50% 82%,0 100%); cursor:pointer; transition:height .15s; }
+  #ribbon:hover, #ribbon:focus-visible { height:66px; }
+  #ribbon-box { position:absolute; top:62px; right:10px; width:240px; z-index:7; padding:10px 12px;
+    background:linear-gradient(var(--parchment), #ecdcb6); border:1px solid #9c7d4f; border-radius:6px;
+    box-shadow:0 6px 16px rgba(0,0,0,.4); font-size:14.5px; color:var(--ink); }
+  #ribbon-box p { margin:0 0 6px; }
+  #ribbon-box .scope { font-size:12.5px; font-style:italic; color:var(--ink-soft); }
+  #ribbon-box .btns { display:flex; gap:6px; justify-content:flex-end; margin-top:4px; }
+  #ribbon-box button { border:1px solid #b99b6b; background:#fffaf0; color:var(--ink); border-radius:4px;
+    padding:2px 10px; cursor:pointer; font:inherit; font-size:14px; }
+  #ribbon-box #ribbon-yes { background:var(--ribbon); color:#fff3e0; border-color:var(--ribbon-dark); }
+  #ribbon-box #ribbon-reset { display:block; margin-top:8px; padding:0; border:none; background:none;
+    color:var(--ribbon); text-decoration:underline; font-size:13px; }
   main { flex:1; position:relative; margin:8px; border-radius:2px; overflow:hidden; background:#fff;
     box-shadow:0 0 0 1px rgba(110,80,40,.35); }
   iframe { position:absolute; inset:0; width:100%; height:100%; border:0; background:#fff; }
@@ -70,6 +81,7 @@
   .row-buttons { display:flex; gap:4px; justify-content:flex-end; }
   .row-buttons button { border:1px solid #b99b6b; background:#fffaf0; color:var(--ink); border-radius:4px;
     padding:2px 8px; cursor:pointer; font:inherit; }
+  .row-buttons button.del.armed { background:var(--ribbon); color:#fff3e0; border-color:var(--ribbon-dark); font-weight:600; }
   #add { background:var(--ribbon); color:#fff3e0; border-color:var(--ribbon-dark); font-family:"Cinzel", Georgia, serif;
     font-weight:700; font-size:12.5px; }
   #status { color:var(--ribbon); font-size:13px; min-height:16px; }
@@ -88,7 +100,8 @@
   body.pagewidth #page { background:transparent; border:none; box-shadow:none; }
   body.pagewidth main { flex:1; width:100%; max-width:880px; align-self:center; margin:8px auto 4px;
     box-shadow:0 6px 18px rgba(0,0,0,.5); }
-  body.pagewidth #page::after { right:calc(50% - 440px + 22px); }
+  body.pagewidth #ribbon { right:max(22px, calc(50% - 418px)); }
+  body.pagewidth #ribbon-box { right:max(10px, calc(50% - 430px)); }
   [hidden] { display:none !important; }
 </style>
 </head>
@@ -97,7 +110,6 @@
     <div id="tabs"></div>
     <div class="tools">
       <button id="reload" class="icon-btn" title="Reload this page">🔄</button>
-      <a id="open-new" class="icon-btn" title="Open this page in a new browser tab" target="_blank" rel="noopener" hidden>↗</a>
       <a id="edit-link" class="icon-btn" title="Edit this doc in a new tab (GM only)" target="_blank" rel="noopener" hidden>✏️</a>
       <span id="gm-tools" hidden><button id="manage" class="icon-btn" title="Manage tabs (GM only)">⚙️</button></span>
       <button id="expand" class="icon-btn" title="Open bigger">⤢</button>
@@ -105,6 +117,13 @@
     </div>
   </header>
   <div id="page">
+    <button id="ribbon" title="Bookmark: move this tab to the front" aria-label="Move this tab to the front"></button>
+    <div id="ribbon-box" hidden>
+      <p id="ribbon-q"></p>
+      <p class="scope" id="ribbon-scope"></p>
+      <div class="btns"><button id="ribbon-no">No</button><button id="ribbon-yes">Yes</button></div>
+      <button id="ribbon-reset">Reset to the GM's tab order</button>
+    </div>
     <section id="manager" hidden>
       <h3>Manage Tabs</h3>
       <p class="hint">Changes save for everyone in the room right away. Share each doc as
@@ -114,7 +133,7 @@
         <button id="help" title="Show the Folio guide below">📖 Folio guide</button>
         <button id="restore" title="Add the built-in Welcome and Example tabs back">+ Welcome &amp; Example tabs</button>
       </div>
-      <p class="hint">Tip: you can also drag tabs along the top to reorder them.</p>
+      <p class="hint">Tip: drag tabs along the top to reorder them, or click the red ribbon to move the open tab to the front.</p>
       <div id="tab-list"></div>
       <div class="new-row">
         <input id="new-name" placeholder="New tab name (e.g. Quest Log)" />
