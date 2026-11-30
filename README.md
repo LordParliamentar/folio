@@ -1,2 +1,61 @@
-# folio
-Folio: an Owlbear Rodeo extension by Lord Parliamentr. Shared Google Docs, Sheets and Slides in a tabbedjournal for the whole party.
+<p align="center"><img src="https://lordparliamentar.github.io/folio/img/hero.jpg" alt="Folio for Owlbear Rodeo" width="100%"></p>
+
+# Folio
+
+**Your campaign's Google Docs, Sheets and Slides in a shared, tabbed journal for the whole party, right inside [Owlbear Rodeo](https://www.owlbear.rodeo).**
+
+Quest logs, house rules, homebrew tables, session notes: keep writing them in Google like you always have. Folio puts them one click away in the toolbar for everyone in the room, with no props or handouts to drag onto the map.
+
+🌐 **Website:** https://lordparliamentar.github.io/folio/home.html
+
+## Add it to your room
+
+1. In Owlbear Rodeo, open your profile menu → **Extensions** → **Add Custom Extension**.
+2. Paste this link:
+   ```
+   https://lordparliamentar.github.io/folio/manifest.json
+   ```
+3. In your room, open the room menu → **Extensions** and switch on **Folio**.
+4. Click the Folio book in the toolbar. The **Welcome** tab walks you through the rest.
+
+## How it works
+
+1. Share your Google Doc, Sheet or Slides with **Anyone with the link → Viewer**.
+2. As the GM, open **⚙️ Manage Tabs**, give the tab a name and paste the link.
+3. Every player sees the same tabs. Press 🔄 to pick up your latest edits.
+
+<p align="center"><img src="https://lordparliamentar.github.io/folio/img/in-owlbear.jpg" alt="Folio in its small and large windows over an Owlbear Rodeo map" width="90%"></p>
+
+## Features
+
+- **Tabs for every document:** Docs, Sheets and Slides, plus many other web pages such as reference sites and campaign wikis.
+- **Small or big:** read in the compact popover, or press ⤢ for a large window over the table.
+- **Clean reading view:** Docs show centered at page width, with your fonts, colors and tables intact.
+- **Players arrange their own tabs:** drag to reorder, or tap the red ribbon to bring a tab to the front. A player's order is saved only in their own browser and can be reset to the GM's order.
+- **GM controls:** add, rename, reorder, sort A–Z and delete tabs. Only the GM can change the room's tabs.
+
+| Your homebrew | Reference sites |
+|---|---|
+| ![Injury table](https://lordparliamentar.github.io/folio/img/critical-fail.jpg) | ![Spell list](https://lordparliamentar.github.io/folio/img/spells.jpg) |
+| ![Healing spells](https://lordparliamentar.github.io/folio/img/healing.jpg) | ![Ribbon menu](https://lordparliamentar.github.io/folio/img/ribbon.jpg) |
+
+## What Folio can show
+
+| Source | Works? |
+|---|---|
+| Google Docs, Sheets, Slides (shared with *Anyone with the link*) | ✅ Yes, what Folio is built for |
+| Campaign wikis and reference sites | ✅ Usually |
+| Other web pages | ⚠️ Varies: some sites refuse to be shown inside another page, so Folio offers a link to open them in a new tab |
+| Pages behind a login | ❌ No, because players aren't signed in to your accounts |
+
+## Privacy
+
+Folio stores only your tab names and links in the Owlbear room, so everyone in the room sees the same tabs. A player's personal tab order stays in their own browser. There is no tracking and no server of its own.
+
+## Support
+
+Found a bug or have an idea? [Open an issue](https://github.com/LordParliamentar/folio/issues).
+
+---
+
+Made by **Lord Parliamentar**, free D&D aids at [parliamentar.net](https://parliamentar.net). Folio is a community extension and isn't affiliated with Owlbear Rodeo or Google.

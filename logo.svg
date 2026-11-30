@@ -20,16 +20,23 @@
       <stop offset="1" stop-color="#5e1214"/>
     </linearGradient>
   </defs>
+  <!-- page block peeking out on the right -->
   <rect x="30" y="16" width="80" height="98" rx="4" fill="url(#pages)" stroke="#b8975f" stroke-width="1.5"/>
   <path d="M104 20v90" stroke="#cdb27d" stroke-width="1"/>
   <path d="M100 20v90" stroke="#cdb27d" stroke-width="1"/>
+  <!-- leather cover -->
   <rect x="16" y="10" width="86" height="104" rx="7" fill="url(#leather)"/>
+  <!-- spine -->
   <rect x="16" y="10" width="14" height="104" rx="5" fill="#3a1d10" opacity="0.55"/>
   <path d="M18 30h10M18 94h10" stroke="url(#gold)" stroke-width="3" stroke-linecap="round"/>
+  <!-- stitching -->
   <rect x="34" y="16" width="62" height="92" rx="5" fill="none" stroke="#d9b779" stroke-width="1.6" stroke-dasharray="4 3" opacity="0.8"/>
+  <!-- gold corners -->
   <path d="M84 10h11a7 7 0 0 1 7 7v11z" fill="url(#gold)"/>
   <path d="M84 114h11a7 7 0 0 0 7-7V96z" fill="url(#gold)"/>
+  <!-- center emblem: quill-free gold plaque with F -->
   <rect x="45" y="44" width="40" height="36" rx="5" fill="#2b150b" stroke="url(#gold)" stroke-width="2.5"/>
   <text x="65" y="72" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="28" font-weight="bold" fill="url(#gold)">F</text>
+  <!-- ribbon bookmark -->
   <path d="M74 112v12l5-4 5 4v-12z" fill="url(#ribbon)"/>
 </svg>

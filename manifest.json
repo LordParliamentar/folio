@@ -1,10 +1,10 @@
 {
   "name": "Folio",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "manifest_version": 1,
   "author": "Lord Parliamentar",
   "description": "Shared Google Docs, Sheets and Slides in a tabbed journal for the whole party.",
-  "homepage_url": "https://github.com/LordParliamentar/folio",
+  "homepage_url": "https://lordparliamentar.github.io/folio/home.html",
   "icon": "/folio/logo.svg",
   "action": {
     "title": "Folio",
