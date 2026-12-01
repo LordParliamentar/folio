@@ -8,6 +8,8 @@ Quest logs, house rules, homebrew tables, session notes: keep writing them in Go
 
 🌐 **Website:** https://lordparliamentar.github.io/folio/home.html
 
+<p align="center"><img src="https://lordparliamentar.github.io/folio/img/folio-demo.gif" alt="Folio in action: opening the journal, flipping between tabs and expanding to the big window" width="90%"></p>
+
 ## Add it to your room
 
 1. In Owlbear Rodeo, open your profile menu → **Extensions** → **Add Custom Extension**.
