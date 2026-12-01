@@ -34,6 +34,7 @@ Quest logs, house rules, homebrew tables, session notes: keep writing them in Go
 - **Players arrange their own tabs.** Drag to reorder, or tap the red ribbon to bring a tab to the front. A player's order is saved only in their own browser and can be reset to the GM's order.
 - **GM controls.** Add, rename, reorder, sort A–Z and delete tabs. Only the GM can change the room's tabs.
 - **Export and import.** Copy your whole set of tabs to another room, another account or a friend, as a file or as text.
+- **Works on phones and tablets** as well as desktop.
 - **Built-in guide and examples** to get you started, which you can delete whenever you like.
 
 Folio stores only your tab names and links in the room. There is no tracking and no server of its own.
