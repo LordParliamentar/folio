@@ -91,7 +91,7 @@
   #add, #add-mine { background:var(--ribbon); color:#fff3e0; border-color:var(--ribbon-dark); font-family:"Cinzel", Georgia, serif;
     font-weight:700; font-size:12.5px; }
   #status { color:var(--ribbon); font-size:13px; min-height:16px; }
-  #space { margin:4px 0 0; }
+  #space { margin:0 0 10px; padding-bottom:9px; border-bottom:1px dashed #b99b6b; }
   #space .meter { height:6px; margin-top:3px; border-radius:3px; background:#e2cfa5; border:1px solid #c4a777; overflow:hidden; }
   #space-bar { height:100%; width:0; background:#7a5a2e; transition:width .3s; }
   #space-bar.high { background:var(--ribbon); }
@@ -101,7 +101,7 @@
   #share-box { margin:0 0 10px; border-bottom:1px dashed #b99b6b; padding-bottom:6px; }
   #share-box summary { margin-bottom:0; }
   #share-box[open] summary { margin-bottom:6px; }
-  #share-box summary { cursor:pointer; font-weight:600; color:var(--ink); }
+  #share-box summary { cursor:pointer; font-weight:700; color:var(--ribbon); }
   #share-text { width:100%; box-sizing:border-box; font:11px/1.3 ui-monospace,Menlo,Consolas,monospace; border:1px solid #b99b6b;
     border-radius:4px; background:#fffaf0; color:var(--ink); padding:5px; margin:0 0 5px; resize:vertical; }
   .manager-tools { display:flex; flex-wrap:wrap; gap:4px; margin:0 0 6px; }
@@ -176,6 +176,7 @@
         </div>
         <div id="share-status" class="hint"></div>
       </details>
+      <div id="space" class="hint gm-only" title="Owlbear gives each room about 16 KB of storage, shared by all its extensions. Folio keeps itself to a quarter of that. Just-for-me tabs don't use any of it."><span id="space-text"></span><div class="meter"><div id="space-bar"></div></div></div>
       <div class="manager-tools">
         <button id="sort" class="gm-only" title="Sort the room's tabs alphabetically">Sort A–Z</button>
         <button id="help" title="Show the Folio guide below">📖 Folio guide</button>
@@ -198,7 +199,6 @@
         <div class="row-buttons"><button id="add-mine" title="Only you will see this tab">+ Just for me</button><button id="add" class="gm-only" title="Everyone in the room will see this tab">+ Add for everyone</button></div>
       </div>
       <div id="status"></div>
-      <div id="space" class="hint gm-only" title="Owlbear gives each room about 16 KB of storage, shared by all its extensions. Folio keeps itself to a quarter of that. Just-for-me tabs don't use any of it."><span id="space-text"></span><div class="meter"><div id="space-bar"></div></div></div>
     </section>
     <div id="notice" hidden title="Some sites don't allow being shown inside other sites">Page blank?
       <a id="notice-link" target="_blank" rel="noopener">Open it in a new tab ↗</a></div>
