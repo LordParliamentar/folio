@@ -88,9 +88,13 @@
   .row-buttons button { border:1px solid #b99b6b; background:#fffaf0; color:var(--ink); border-radius:4px;
     padding:2px 8px; cursor:pointer; font:inherit; }
   .row-buttons button.del.armed { background:var(--ribbon); color:#fff3e0; border-color:var(--ribbon-dark); font-weight:600; }
-  #add { background:var(--ribbon); color:#fff3e0; border-color:var(--ribbon-dark); font-family:"Cinzel", Georgia, serif;
+  #add, #add-mine { background:var(--ribbon); color:#fff3e0; border-color:var(--ribbon-dark); font-family:"Cinzel", Georgia, serif;
     font-weight:700; font-size:12.5px; }
   #status { color:var(--ribbon); font-size:13px; min-height:16px; }
+  #space { margin:4px 0 0; }
+  #space .meter { height:6px; margin-top:3px; border-radius:3px; background:#e2cfa5; border:1px solid #c4a777; overflow:hidden; }
+  #space-bar { height:100%; width:0; background:#7a5a2e; transition:width .3s; }
+  #space-bar.high { background:var(--ribbon); }
   .hint { color:var(--ink-soft); font-size:13px; margin:0 0 7px; }
   .tab.dragging { opacity:.45; }
   .tab.drop-target { outline:2px dashed var(--ribbon); outline-offset:-3px; }
@@ -104,6 +108,14 @@
   .manager-tools button { border:1px solid #b99b6b; background:#fffaf0; color:var(--ink); border-radius:4px;
     padding:2px 8px; cursor:pointer; font:inherit; font-size:13.5px; }
   .manager-tools button.on { background:var(--ribbon); color:#fff3e0; border-color:var(--ribbon-dark); }
+  .pick { align-items:center; font-size:13.5px; color:var(--ink-soft); }
+  .pick label { display:inline-flex; align-items:center; gap:3px; margin-right:6px; }
+  .pick input { width:auto; margin:0; }
+  #add-mine { background:#6b5236; border-color:#4a3822; }
+  select.scope { padding:4px 6px; border-radius:4px; border:1px solid #b99b6b; background:#fffaf0; color:var(--ink); font:inherit; font-size:13.5px; }
+  .row.mine { border-style:dashed; }
+  .tab.mine { font-style:italic; border-style:dashed; }
+  .tab.mine::before { content:"✦ "; color:var(--ribbon); font-style:normal; }
   .builtin-note { font-style:italic; color:var(--ink-soft); font-size:13.5px; padding:2px 2px 0; }
   #notice { margin:5px 46px 0 8px; padding:1px 8px; font-size:12.5px; line-height:1.5; color:var(--ink-soft);
     background:#ecd9ae; border:1px solid #c4a777; border-radius:4px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
@@ -124,8 +136,8 @@
     <button id="tabs-next" class="tab-arrow" title="Scroll tabs right" aria-label="Scroll tabs right" hidden>▶</button>
     <div class="tools">
       <button id="reload" class="icon-btn" title="Reload this page">🔄</button>
-      <a id="edit-link" class="icon-btn" title="Edit this doc in a new tab (GM only)" target="_blank" rel="noopener" hidden>✏️</a>
-      <span id="gm-tools" hidden><button id="manage" class="icon-btn" title="Manage tabs (GM only)">⚙️</button></span>
+      <a id="edit-link" class="icon-btn" title="Edit this doc in a new tab" target="_blank" rel="noopener" hidden>✏️</a>
+      <span id="gm-tools"><button id="manage" class="icon-btn" title="Manage tabs">⚙️</button></span>
       <button id="expand" class="icon-btn" title="Open bigger">⤢</button>
       <button id="close-modal" class="icon-btn" title="Close" hidden>✖</button>
     </div>
@@ -141,37 +153,52 @@
     <section id="manager" hidden>
       <details id="share-box">
         <summary>📦 Export / import tabs</summary>
-        <p class="hint">Copy this room's tabs to another room, another account, or a friend.</p>
+        <p class="hint gm-only">Copy tabs to another room, another account, or a friend.</p>
+        <p class="hint player-only">Copy your own tabs to another device or another game.</p>
+        <div class="manager-tools gm-only pick">Include:
+          <label><input type="checkbox" id="exp-room" checked /> Room tabs</label>
+          <label><input type="checkbox" id="exp-mine" checked /> My tabs</label>
+        </div>
         <div class="manager-tools">
-          <button id="export-file" title="Download a file with all of this room's tabs">⬇ Save tabs file</button>
-          <button id="export-copy" title="Copy all of this room's tabs as text">📋 Copy as text</button>
+          <button id="export-file" title="Download a file with these tabs">⬇ Save tabs file</button>
+          <button id="export-copy" title="Copy these tabs as text">📋 Copy as text</button>
           <button id="import-file" title="Load a tabs file saved from Folio">⬆ Load tabs file</button>
           <input type="file" id="import-input" accept=".json,application/json,text/plain" hidden />
         </div>
         <textarea id="share-text" rows="3" spellcheck="false" placeholder="…or paste tabs text copied from Folio here"></textarea>
+        <div class="manager-tools gm-only pick">Add them:
+          <label><input type="radio" name="dest" value="room" checked /> For everyone</label>
+          <label><input type="radio" name="dest" value="mine" /> Just for me</label>
+        </div>
         <div class="manager-tools">
           <button id="import-add" title="Add the tabs above to the ones you already have">+ Add these tabs</button>
-          <button id="import-replace" title="Remove all current tabs and use the ones above instead">Replace all tabs</button>
+          <button id="import-replace" title="Remove the current tabs and use the ones above instead">Replace all tabs</button>
         </div>
         <div id="share-status" class="hint"></div>
       </details>
-      <h3>Manage Tabs</h3>
-      <p class="hint">Changes save for everyone in the room right away. Share each doc as
-        "Anyone with the link → Viewer", or use its File → Share → Publish to web link.</p>
       <div class="manager-tools">
-        <button id="sort" title="Sort all tabs alphabetically">Sort A–Z</button>
+        <button id="sort" class="gm-only" title="Sort the room's tabs alphabetically">Sort A–Z</button>
         <button id="help" title="Show the Folio guide below">📖 Folio guide</button>
-        <button id="restore" title="Add the built-in Welcome and Example tabs back">+ Welcome &amp; Example tabs</button>
+        <button id="restore" class="gm-only" title="Add the built-in Welcome and Example tabs back">+ Welcome &amp; Example tabs</button>
       </div>
-      <p class="hint">Tip: drag tabs along the top to reorder them, or click the red ribbon to move the open tab to the front.</p>
-      <div id="tab-list"></div>
+      <div class="gm-only">
+        <h3>Room Tabs</h3>
+        <p class="hint">Everyone in the room sees these, and changes save for everyone right away. Share each doc as
+          "Anyone with the link → Viewer", or use its File → Share → Publish to web link.</p>
+        <p class="hint">Tip: drag tabs along the top to reorder them, or click the red ribbon to move the open tab to the front.</p>
+        <div id="tab-list"></div>
+      </div>
+      <h3>Just for Me</h3>
+      <p class="hint">Only you can see these, and only on this device and browser. Each one can show in this game only, or in all your games that use Folio.</p>
+      <div id="my-list"></div>
       <div class="new-row">
-        <input id="new-name" placeholder="New tab name (e.g. Quest Log)" />
+        <input id="new-name" placeholder="New tab name (e.g. Quest Log)" maxlength="60" />
         <input id="new-link" placeholder="Google Doc, Sheet or Slides link (or another web page)" />
         <input id="new-view" placeholder="(optional) Publish-to-web link" />
-        <div class="row-buttons"><button id="add">+ Add Tab</button></div>
+        <div class="row-buttons"><button id="add-mine" title="Only you will see this tab">+ Just for me</button><button id="add" class="gm-only" title="Everyone in the room will see this tab">+ Add for everyone</button></div>
       </div>
       <div id="status"></div>
+      <div id="space" class="hint gm-only" title="Owlbear gives each room about 16 KB of storage, shared by all its extensions. Folio keeps itself to a quarter of that. Just-for-me tabs don't use any of it."><span id="space-text"></span><div class="meter"><div id="space-bar"></div></div></div>
     </section>
     <div id="notice" hidden title="Some sites don't allow being shown inside other sites">Page blank?
       <a id="notice-link" target="_blank" rel="noopener">Open it in a new tab ↗</a></div>

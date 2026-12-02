@@ -36,7 +36,9 @@ Quest logs, house rules, homebrew tables, session notes: keep writing them in Go
 - **Players arrange their own tabs:** drag to reorder, or tap the red ribbon to bring a tab to the front. A player's order is saved only in their own browser and can be reset to the GM's order.
 - **Works on phones and tablets** as well as desktop.
 - **GM controls:** add, rename, reorder, sort A–Z and delete tabs. Only the GM can change the room's tabs.
-- **Export and import:** copy your whole set of tabs to another room, another account or a friend, as a file or as text.
+- **Just for me tabs:** anyone, GM or player, can add tabs only they can see, such as prep notes or a character sheet. They're saved on that device, use none of the room's storage, and can show in one game or all of them.
+- **Export and import:** copy room tabs, your own tabs or both to another room, another account, another device or a friend, as a file or as text.
+- **Light on the room:** Folio uses no more than a quarter of the room's shared storage, about 50 tabs. A typical table of 10–15 tabs uses only 5–10%.
 
 | Your homebrew | Reference sites |
 |---|---|
@@ -54,7 +56,7 @@ Quest logs, house rules, homebrew tables, session notes: keep writing them in Go
 
 ## Privacy
 
-Folio stores only your tab names and links in the Owlbear room, so everyone in the room sees the same tabs. A player's personal tab order stays in their own browser. There is no tracking and no server of its own.
+Folio stores only your tab names and links in the Owlbear room, so everyone in the room sees the same tabs. It saves them in a compact form and keeps itself to a quarter of the room's shared storage, so there's plenty left for your other extensions. Manage Tabs shows how much it's using. A player's personal tab order stays in their own browser. There is no tracking and no server of its own.
 
 ## Support
 
