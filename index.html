@@ -151,12 +151,13 @@
   .sub-name { font-weight:600; }
   .row-buttons button.approve { background:var(--ribbon); color:#fff3e0; border-color:var(--ribbon-dark); font-weight:600; }
   .tab.mine.sub::before { content:"📨 "; }
-  #whatsnew { margin:6px 46px 0 8px; padding:6px 8px; font-size:13.5px; line-height:1.35; color:var(--ink);
-    background:#f6e3c4; border:1px solid #d8b27a; border-radius:5px; display:flex; gap:6px; align-items:flex-start; }
+  #whatsnew { margin:6px 46px 0 8px; padding:6px 8px; font-size:13.5px; line-height:1.35; color:#fff3e0;
+    background:var(--ribbon); border:1px solid #5e1214; border-radius:5px; display:flex; gap:6px; align-items:flex-start;
+    box-shadow:0 2px 6px rgba(0,0,0,.35); }
   #whatsnew span { flex:1; }
-  #whatsnew button { flex-shrink:0; border:1px solid #b99b6b; background:#fffaf0; color:var(--ink); border-radius:4px;
+  #whatsnew button { flex-shrink:0; border:1px solid #d9a3a3; background:transparent; color:#fff3e0; border-radius:4px;
     padding:1px 7px; cursor:pointer; font:inherit; font-size:13px; }
-  #whatsnew #whatsnew-open { background:var(--ribbon); color:#fff3e0; border-color:var(--ribbon-dark); font-weight:600; }
+  #whatsnew #whatsnew-open { background:#fff3e0; color:var(--ribbon); border-color:#fff3e0; font-weight:600; }
   [hidden] { display:none !important; }
 </style>
 </head>
@@ -201,7 +202,7 @@
         <textarea id="share-text" rows="3" spellcheck="false" placeholder="…or paste tabs text copied from Folio here"></textarea>
         <div class="manager-tools gm-only pick">Add them:
           <label><input type="radio" name="dest" value="room" checked /> For everyone</label>
-          <label><input type="radio" name="dest" value="mine" /> Just for me</label>
+          <label><input type="radio" name="dest" value="mine" /> Private</label>
         </div>
         <div class="manager-tools">
           <button id="import-add" title="Add the tabs above to the ones you already have">+ Add these tabs</button>
@@ -222,7 +223,7 @@
         <p class="hint">Tip: drag tabs along the top to reorder them, or click the red ribbon to move the open tab to the front.</p>
         <div id="tab-list"></div>
       </div>
-      <h3>Just for Me</h3>
+      <h3>Private Tabs</h3>
       <p class="hint">Only you can see these, and only on this device and browser. Each one can show in this game only, or in all your games that use Folio.</p>
       <p class="hint gm-only">📣 <b>Reveal to party</b> turns one into a room tab at the front, and anyone with Folio open jumps to it. 🔒 <b>Make private</b> on a room tab takes it back.</p>
       <p class="hint player-only">📤 <b>Submit to party</b> sends one to your GM. If they approve it, everyone in the room can see it. Share the doc so anyone with the link can view it.</p>
@@ -231,7 +232,7 @@
         <input id="new-name" placeholder="New tab name (e.g. Quest Log)" maxlength="60" />
         <input id="new-link" placeholder="Google Doc, Sheet or Slides link (or another web page)" />
         <input id="new-view" placeholder='(optional) Google "Publish to web" link' />
-        <div class="row-buttons"><button id="add-mine" title="Only you will see this tab">+ Just for me</button><button id="add" class="gm-only" title="Everyone in the room will see this tab">+ Add for everyone</button></div>
+        <div class="row-buttons"><button id="add-mine" title="Only you will see this tab">+ Private</button><button id="add" class="gm-only" title="Everyone in the room will see this tab">+ Add for everyone</button></div>
       </div>
       <div id="status"></div>
     </section>
