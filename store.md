@@ -34,6 +34,8 @@ Quest logs, house rules, homebrew tables, session notes: keep writing them in Go
 - **Players arrange their own tabs.** Drag to reorder, or tap the red ribbon to bring a tab to the front. A player's order is saved only in their own browser and can be reset to the GM's order.
 - **GM controls.** Add, rename, reorder, sort A–Z and delete tabs. Only the GM can change the room's tabs.
 - **Just for me tabs.** Anyone, GM or player, can add tabs only they can see, such as prep notes, a secret map or a character sheet. They're saved on that device, use none of the room's storage, and can show in one game or in all of them. They're marked with ✦.
+- **Reveal handouts.** Prepare a handout as a Just for me tab, then share it with one click: it becomes the first room tab and everyone with Folio open jumps to it. Take it back later with 🔒 Make private.
+- **Players can submit tabs.** A player offers one of their own tabs; the GM reads it privately, then approves or declines it.
 - **Export and import.** Copy room tabs, your own tabs or both to another room, another account, another device or a friend, as a file or as text.
 - **Works on phones and tablets** as well as desktop.
 - **Built-in guide and examples** to get you started, which you can delete whenever you like.

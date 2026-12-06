@@ -138,6 +138,25 @@
     box-shadow:0 6px 18px rgba(0,0,0,.5); }
   body.pagewidth #ribbon { right:max(22px, calc(50% - 418px)); }
   body.pagewidth #ribbon-box { right:max(10px, calc(50% - 430px)); }
+  .row-buttons { flex-wrap:wrap; align-items:center; }
+  .row-buttons button.share { margin-right:auto; font-weight:600; }
+  .row-buttons button.reveal, .row-buttons button.submit { background:var(--ribbon); color:#fff3e0; border-color:var(--ribbon-dark); }
+  .row-buttons button.submit.armed { background:#fffaf0; color:var(--ribbon); border-color:var(--ribbon); }
+  .row-buttons button.private { margin-right:auto; }
+  .row-buttons .waiting { margin-right:auto; font-style:italic; color:var(--ink-soft); font-size:13.5px; }
+  .submit-note { font-size:12.5px; font-style:italic; color:var(--ink-soft); }
+  .sub-head { margin:0 0 5px; font-size:13.5px; font-weight:600; color:var(--ribbon); }
+  .row.sub { background:#f6e3c4; border-color:#d8b27a; }
+  .sub-from { font-size:13px; color:var(--ink-soft); }
+  .sub-name { font-weight:600; }
+  .row-buttons button.approve { background:var(--ribbon); color:#fff3e0; border-color:var(--ribbon-dark); font-weight:600; }
+  .tab.mine.sub::before { content:"📨 "; }
+  #whatsnew { margin:6px 46px 0 8px; padding:6px 8px; font-size:13.5px; line-height:1.35; color:var(--ink);
+    background:#f6e3c4; border:1px solid #d8b27a; border-radius:5px; display:flex; gap:6px; align-items:flex-start; }
+  #whatsnew span { flex:1; }
+  #whatsnew button { flex-shrink:0; border:1px solid #b99b6b; background:#fffaf0; color:var(--ink); border-radius:4px;
+    padding:1px 7px; cursor:pointer; font:inherit; font-size:13px; }
+  #whatsnew #whatsnew-open { background:var(--ribbon); color:#fff3e0; border-color:var(--ribbon-dark); font-weight:600; }
   [hidden] { display:none !important; }
 </style>
 </head>
@@ -162,6 +181,8 @@
       <div class="btns"><button id="ribbon-no">No</button><button id="ribbon-yes">Yes</button></div>
       <button id="ribbon-reset">Reset to the GM's tab order</button>
     </div>
+    <div id="whatsnew" hidden><span>✨ <span id="whatsnew-text"></span></span>
+      <button id="whatsnew-open">See what's new</button><button id="whatsnew-close" title="Hide this note">✖</button></div>
     <section id="manager" hidden>
       <details id="share-box">
         <summary>📦 Export / import tabs</summary>
@@ -203,11 +224,13 @@
       </div>
       <h3>Just for Me</h3>
       <p class="hint">Only you can see these, and only on this device and browser. Each one can show in this game only, or in all your games that use Folio.</p>
+      <p class="hint gm-only">📣 <b>Reveal to party</b> turns one into a room tab at the front, and anyone with Folio open jumps to it. 🔒 <b>Make private</b> on a room tab takes it back.</p>
+      <p class="hint player-only">📤 <b>Submit to party</b> sends one to your GM. If they approve it, everyone in the room can see it. Share the doc so anyone with the link can view it.</p>
       <div id="my-list"></div>
       <div class="new-row">
         <input id="new-name" placeholder="New tab name (e.g. Quest Log)" maxlength="60" />
         <input id="new-link" placeholder="Google Doc, Sheet or Slides link (or another web page)" />
-        <input id="new-view" placeholder="(optional) Publish-to-web link" />
+        <input id="new-view" placeholder='(optional) Google "Publish to web" link' />
         <div class="row-buttons"><button id="add-mine" title="Only you will see this tab">+ Just for me</button><button id="add" class="gm-only" title="Everyone in the room will see this tab">+ Add for everyone</button></div>
       </div>
       <div id="status"></div>

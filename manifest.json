@@ -1,6 +1,6 @@
 {
   "name": "Folio",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "manifest_version": 1,
   "author": "Lord Parliamentar",
   "description": "Shared Google Docs, Sheets and Slides in a tabbed journal for the whole party.",
@@ -12,5 +12,6 @@
     "popover": "/folio/index.html",
     "height": 640,
     "width": 480
-  }
+  },
+  "background_url": "/folio/background.html"
 }
