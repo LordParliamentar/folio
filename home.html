@@ -52,6 +52,7 @@ h2{font-size:38px;color:#7a1c1e;text-align:center;margin-bottom:10px}
 .demo{max-width:960px;margin:0 auto 70px}
 .demo video{width:100%;aspect-ratio:16/9;border-radius:12px;box-shadow:0 16px 36px rgba(60,30,10,.35);display:block;background:#2a170d}
 .feature img.narrow{max-width:400px;margin:0 auto}
+.feature video.narrow{width:100%;max-width:360px;margin:0 auto;display:block;border-radius:12px;box-shadow:0 16px 36px rgba(60,30,10,.35)}
 .feature ul{padding-left:22px;margin:10px 0 0}
 .feature li{margin:4px 0}
 
@@ -164,13 +165,22 @@ footer a{color:var(--gold)}
 
   <div class="feature flip">
    <div class="text">
+    <h3>Handouts and maps from a picture link</h3>
+    <p>Paste the link of any picture (it ends in .png, .jpg, .webp and so on) and Folio shows it fitted to the window. No downloading or uploading needed, as long as the site lets other pages show its pictures.</p>
+    <p>Click to zoom: fit the width, then full size, then back. Keep the clue or map as a private tab, then 📣 Reveal it to the party at the right moment.</p>
+   </div>
+   <video class="narrow" src="img/folio-pictures.mp4" poster="img/folio-pictures-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Folio showing a map picture fitted to the window, a click zooming in on a lake, and a runic handout zoomed the same way"></video>
+  </div>
+
+  <div class="feature">
+   <div class="text">
     <h3>Players arrange their own tabs</h3>
     <p>The GM sets the tabs and their order for the room. Each player can drag tabs into their own order or tap the red ribbon to bring one to the front. Their order is saved only in their own browser, and they can reset to the GM's order any time. Anyone can also add <b>Private</b> tabs, such as a character sheet or prep notes, that nobody else sees.</p>
    </div>
    <img class="narrow" src="img/ribbon.jpg" alt="The ribbon menu asking whether to move a tab to the front">
   </div>
 
-  <div class="feature">
+  <div class="feature flip">
    <div class="text">
     <h3>At the table or on the go</h3>
     <p>Folio works in Owlbear on phones and tablets too, so players can check the quest log or a spell list from wherever they're playing.</p>
@@ -214,6 +224,7 @@ footer a{color:var(--gold)}
   <table class="can">
    <tr><th>Source</th><th>Works?</th><th>Notes</th></tr>
    <tr><td>Google Docs, Sheets, Slides</td><td class="ok">Yes</td><td>Shared with <i>Anyone with the link</i>. <i>Publish to web</i> gives the cleanest view (edits take about 5 minutes to appear).</td></tr>
+   <tr><td>Pictures (links ending in .png, .jpg, .webp…)</td><td class="ok">Yes</td><td>Fitted to the window; click to zoom. Some image sites don't let other pages show their pictures.</td></tr>
    <tr><td>Campaign wikis (e.g. Scrybe Quill)</td><td class="ok">Usually</td><td>Public pages display inside the journal.</td></tr>
    <tr><td>Reference sites</td><td class="ok">Usually</td><td>Spell lists, rules references and similar.</td></tr>
    <tr><td>Other web pages</td><td class="mid">Varies</td><td>Some sites block being shown inside another page. Folio links out instead.</td></tr>

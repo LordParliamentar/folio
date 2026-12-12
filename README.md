@@ -31,6 +31,7 @@ Quest logs, house rules, homebrew tables, session notes: keep writing them in Go
 ## Features
 
 - **Tabs for every document:** Docs, Sheets and Slides, plus many other web pages such as reference sites and campaign wikis.
+- **Pictures from a link:** paste the link of any picture (it ends in .png, .jpg, .webp and so on) and Folio shows it fitted to the window. Click to zoom: fit the width, then full size, then back. Great for clue handouts and maps.
 - **Small or big:** read in the compact popover, or press ⤢ for a large window over the table.
 - **Clean reading view:** Docs show centered at page width, with your fonts, colors and tables intact.
 - **Players arrange their own tabs:** drag to reorder, or tap the red ribbon to bring a tab to the front. A player's order is saved only in their own browser and can be reset to the GM's order.
@@ -47,11 +48,18 @@ Quest logs, house rules, homebrew tables, session notes: keep writing them in Go
 | ![Injury table](https://lordparliamentar.github.io/folio/img/critical-fail.jpg) | ![Spell list](https://lordparliamentar.github.io/folio/img/spells.jpg) |
 | ![Healing spells](https://lordparliamentar.github.io/folio/img/healing.jpg) | ![Ribbon menu](https://lordparliamentar.github.io/folio/img/ribbon.jpg) |
 
+### 🖼️ Handouts and maps from a picture link
+
+No downloading or uploading needed: paste the link of any picture and Folio shows it fitted to the window, as long as the site lets other pages show its pictures. Click to zoom: fit the width, then full size, then back. Keep the clue or map as a private tab, then 📣 Reveal it to the party at the right moment.
+
+<p align="center"><img src="https://lordparliamentar.github.io/folio/img/folio-pictures.gif" alt="Folio showing a map picture fitted to the window, a click zooming in on a lake, and a runic handout zoomed the same way" width="360"></p>
+
 ## What Folio can show
 
 | Source | Works? |
 |---|---|
 | Google Docs, Sheets, Slides (shared with *Anyone with the link*) | ✅ Yes, what Folio is built for |
+| Pictures (links ending in .png, .jpg, .webp…) | ✅ Yes, fitted to the window with click-to-zoom |
 | Campaign wikis and reference sites | ✅ Usually |
 | Other web pages | ⚠️ Varies: some sites refuse to be shown inside another page, so Folio offers a link to open them in a new tab |
 | Pages behind a login | ❌ No, because players aren't signed in to your accounts |
