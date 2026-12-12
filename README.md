@@ -74,4 +74,4 @@ Found a bug or have an idea? [Open an issue](https://github.com/LordParliamentar
 
 ---
 
-Made by **Lord Parliamentar**, free D&D aids at [parliamentar.net](https://parliamentar.net). Folio is a community extension and isn't affiliated with Owlbear Rodeo or Google.
+Made by **Lord Parliamentar**, free D&D aids at [parliamentar.net](https://parliamentar.net). If it's useful at your table, you can [buy me a pint of Mead](https://ko-fi.com/parliamentar) 🍺. Folio is a community extension and isn't affiliated with Owlbear Rodeo or Google.
