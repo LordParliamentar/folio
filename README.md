@@ -41,7 +41,7 @@ Quest logs, house rules, homebrew tables, session notes: keep writing them in Go
 - **Reveal handouts:** prepare a handout as a private tab, then share it with one click. It becomes the first room tab and everyone with Folio open jumps to it; players with Folio closed get a notice. Take it back later with **🔒 Make private**.
 - **Players can submit tabs:** a player offers one of their own tabs; the GM reads it privately, then approves it for everyone or declines it.
 - **Export and import:** copy room tabs, your own tabs or both to another room, another account, another device or a friend, as a file or as text.
-- **Light on the room:** Folio uses no more than a quarter of the room's shared storage, about 50 tabs. A typical table of 10–15 tabs uses only 5–10%.
+- **Light on the room:** Folio uses no more than a quarter of the room's shared storage (4 KB), about 50 tabs. A typical table of 10–15 tabs uses only 5–10%. Running lots of extensions? The GM can lower Folio's share to 3, 2 or 1 KB.
 
 | Your homebrew | Reference sites |
 |---|---|
@@ -66,7 +66,7 @@ No downloading or uploading needed: paste the link of any picture and Folio show
 
 ## Privacy
 
-Folio stores only your tab names and links in the Owlbear room, so everyone in the room sees the same tabs. It saves them in a compact form and keeps itself to a quarter of the room's shared storage, so there's plenty left for your other extensions. Manage Tabs shows how much it's using. A player's personal tab order stays in their own browser. Notices about shared tabs and players' submitted tabs travel through Owlbear's own messaging between the people in the room and aren't saved anywhere. There is no tracking and no server of its own.
+Folio stores only your tab names and links in the Owlbear room, so everyone in the room sees the same tabs. It saves them in a compact form and keeps itself to a quarter of the room's shared storage (less if the GM chooses), so there's plenty left for your other extensions. Manage Tabs shows how much it's using. A player's personal tab order stays in their own browser. Notices about shared tabs and players' submitted tabs travel through Owlbear's own messaging between the people in the room and aren't saved anywhere. There is no tracking and no server of its own.
 
 ## Support
 
@@ -75,3 +75,5 @@ Found a bug or have an idea? [Open an issue](https://github.com/LordParliamentar
 ---
 
 Made by **Lord Parliamentar**, free D&D aids at [parliamentar.net](https://parliamentar.net). If it's useful at your table, you can [buy me a pint of Mead](https://ko-fi.com/parliamentar) 🍺. Folio is a community extension and isn't affiliated with Owlbear Rodeo or Google.
+
+© 2026 Lord Parliamentar. All rights reserved.

@@ -40,8 +40,10 @@ Quest logs, house rules, homebrew tables, session notes: keep writing them in Go
 - **Works on phones and tablets** as well as desktop.
 - **Built-in guide and examples** to get you started, which you can delete whenever you like.
 
-Folio stores only your tab names and links in the room, in a compact form, and uses no more than a quarter of the room's shared storage (about 50 tabs), leaving plenty for your other extensions. Manage Tabs shows how much it's using. There is no tracking and no server of its own.
+Folio stores only your tab names and links in the room, in a compact form, and uses no more than a quarter of the room's shared storage (about 50 tabs), leaving plenty for your other extensions. The GM can lower that to 3, 2 or 1 KB for rooms with lots of extensions. Manage Tabs shows how much it's using. There is no tracking and no server of its own.
 
 ## Support
 
 Questions, bugs or ideas: open an issue at [github.com/LordParliamentar/folio](https://github.com/LordParliamentar/folio/issues).
+
+© 2026 Lord Parliamentar. All rights reserved.

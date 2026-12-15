@@ -100,7 +100,14 @@
     font-weight:700; font-size:12.5px; }
   #status { color:var(--ribbon); font-size:13px; min-height:16px; }
   #space { margin:0 0 10px; padding-bottom:9px; border-bottom:1px dashed #b99b6b; }
-  #space .meter { height:6px; margin-top:3px; border-radius:3px; background:#e2cfa5; border:1px solid #c4a777; overflow:hidden; }
+  #space .space-row { display:flex; align-items:center; gap:6px; margin-top:3px; }
+  #space .meter { flex:1; height:6px; border-radius:3px; background:#e2cfa5; border:1px solid #c4a777; overflow:hidden; }
+  #space-size { flex-shrink:0; width:4.6em; padding:1px 2px; border:1px solid #b99b6b; border-radius:4px; background:#fffaf0;
+    color:var(--ink); font:inherit; font-size:12.5px; cursor:pointer; }
+  #space-explain { margin-top:6px; padding:4px 7px; font-size:12.5px; line-height:1.35; color:var(--ink);
+    background:#f6e3c4; border:1px solid #d8b27a; border-radius:4px; }
+  #space-explain p { margin:4px 0; }
+  #space-explain .estimate { font-style:italic; color:var(--ink-soft); }
   #space-bar { height:100%; width:0; background:#7a5a2e; transition:width .3s; }
   #space-bar.high { background:var(--ribbon); }
   .hint { color:var(--ink-soft); font-size:13px; margin:0 0 7px; }
@@ -218,7 +225,18 @@
         </div>
         <div id="share-status" class="hint"></div>
       </details>
-      <div id="space" class="hint gm-only" title="Owlbear gives each room about 16 KB of storage, shared by all its extensions. Folio keeps itself to a quarter of that. Just-for-me tabs don't use any of it."><span id="space-text"></span><div class="meter"><div id="space-bar"></div></div></div>
+      <div id="space" class="hint gm-only"><span id="space-text"></span>
+        <div class="space-row"><div class="meter"><div id="space-bar"></div></div>
+          <select id="space-size" title="The most room storage Folio may use. See ? for why."></select>
+          <button type="button" id="space-why" class="whatsthis" title="Why is there a limit?" aria-expanded="false">?</button></div>
+        <div id="space-explain" hidden>
+          <p><b>Why there's a limit.</b> Owlbear gives each room about 16 KB of storage, shared by every extension in it. This is the most Folio will use for its room tabs' names and links. Private ✦ tabs don't use any of it.</p>
+          <p><b>How many tabs fit</b> varies a lot: roughly 10 to 20 per KB, depending on how long the links are.</p>
+          <p><b>Lots of extensions?</b> If the others already use more than about 12 KB, choose a smaller size so the room doesn't fill up.</p>
+          <p id="space-toosmall" hidden>A greyed-out size means your tabs already use more than that. Remove some tabs, or move them to Private tabs with 🔒 Make private, to use a smaller size.</p>
+          <p id="space-estimate" class="estimate"></p>
+        </div>
+      </div>
       <div class="manager-tools">
         <button id="sort" class="gm-only" title="Sort the room's tabs alphabetically">Sort A–Z</button>
         <button id="help" title="Show the Folio guide below">📖 Folio guide</button>
